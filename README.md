@@ -2,9 +2,19 @@
 
 A scalable, serverless AI chatbot backend built with AWS SAM, featuring hexagonal architecture for maintainability and portability.
 
+## ⚠️ Security Disclaimer
+
+**This code is for demonstration purposes only and lacks the authorization and security measures required for a production MVP.** Before deploying to production, implement at least:
+
+- API authentication (API keys, JWT tokens, or AWS Cognito)
+- Rate limiting and throttling
+- Input validation and sanitization
+- Proper IAM roles with least privilege
+- Monitoring and logging for security events
+
 ## Architecture
 
-- **API Gateway**: Secure REST endpoint
+- **API Gateway**: REST endpoint (⚠️ No authentication in demo)
 - **Lambda Function**: Stateless chat orchestrator
 - **DynamoDB**: Conversation history storage
 - **Amazon Bedrock**: AI model integration (Claude 3 Haiku)
@@ -26,6 +36,7 @@ src/
 
 - AWS CLI configured with appropriate permissions
 - AWS SAM CLI installed
+- AWS Account with `anthropic.claude-3-haiku-20240307-v1:0` model enabled in Amazon Bedrock. (If you prefer to use a different one make appropriate changes in `src/adapters/llm_adapter.py`)
 - Python 3.11+
 
 ## Deployment
@@ -96,7 +107,7 @@ For high-traffic scenarios, consider:
 
 ## Frontend
 
-A modern web interface is available in the `frontend/` directory:
+An example web interface is available in the `frontend/` directory:
 
 1. **Deploy backend first** (see Deployment section above)
 2. **Update API endpoint** in `frontend/script.js`
