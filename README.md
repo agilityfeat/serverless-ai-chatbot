@@ -94,6 +94,19 @@ For high-traffic scenarios, consider:
 - Implementing DynamoDB auto-scaling
 - Adding CloudWatch monitoring and alarms
 
+## Frontend
+
+A modern web interface is available in the `frontend/` directory:
+
+1. **Deploy backend first** (see Deployment section above)
+2. **Update API endpoint** in `frontend/script.js`
+3. **Serve locally:**
+   ```bash
+   cd frontend
+   python -m http.server 8000
+   ```
+4. **Open:** http://localhost:8000
+
 ## Clean Up
 
 To remove all resources:

@@ -7,6 +7,11 @@ Globals:
     Timeout: 30
     MemorySize: 512
     Runtime: python3.11
+  Api:
+    Cors:
+      AllowMethods: "'POST, OPTIONS'"
+      AllowHeaders: "'Content-Type'"
+      AllowOrigin: "'*'"
 
 Resources:
   ChatFunction:
@@ -50,9 +55,6 @@ Resources:
           KeyType: RANGE
 
 Outputs:
-  ChatApi:
+  ChatApiUrl:
     Description: API Gateway endpoint URL for Chat function
-    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/chat"
-  ChatFunction:
-    Description: Chat Lambda Function ARN
-    Value: !GetAtt ChatFunction.Arn
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"

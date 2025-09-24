@@ -14,6 +14,23 @@ CHAT_HISTORY_TABLE = os.environ['CHAT_HISTORY_TABLE']
 
 def lambda_handler(event, context):
     """Main Lambda handler function."""
+    
+    # CORS headers
+    cors_headers = {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS'
+    }
+    
+    # Handle preflight OPTIONS request
+    if event['httpMethod'] == 'OPTIONS':
+        return {
+            'statusCode': 200,
+            'headers': cors_headers,
+            'body': ''
+        }
+    
     try:
         # Parse request body
         body = json.loads(event['body'])
@@ -23,7 +40,7 @@ def lambda_handler(event, context):
         if not is_valid:
             return {
                 'statusCode': 400,
-                'headers': {'Content-Type': 'application/json'},
+                'headers': cors_headers,
                 'body': json.dumps({'error': error_message})
             }
         
@@ -50,7 +67,7 @@ def lambda_handler(event, context):
         # Return response
         return {
             'statusCode': 200,
-            'headers': {'Content-Type': 'application/json'},
+            'headers': cors_headers,
             'body': json.dumps({'aiResponse': ai_response})
         }
         
@@ -58,6 +75,6 @@ def lambda_handler(event, context):
         print(f"Error: {str(e)}")
         return {
             'statusCode': 500,
-            'headers': {'Content-Type': 'application/json'},
+            'headers': cors_headers,
             'body': json.dumps({'error': 'An internal error occurred.'})
         }
