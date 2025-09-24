@@ -67,12 +67,26 @@ class ChatBot {
     addMessage(text, type) {
         const messageDiv = document.createElement('div');
         messageDiv.className = `message ${type === 'user' ? 'user-message' : type === 'loading' ? 'loading' : 'ai-message'}`;
-        messageDiv.textContent = text;
+        
+        if (type === 'ai') {
+            messageDiv.innerHTML = this.formatText(text);
+        } else {
+            messageDiv.textContent = text;
+        }
         
         this.messagesContainer.appendChild(messageDiv);
         this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
         
         return messageDiv;
+    }
+
+    formatText(text) {
+        return text
+            .replace(/\n/g, '<br>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .replace(/`(.*?)`/g, '<code>$1</code>')
+            .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
     }
 
     removeMessage(element) {
